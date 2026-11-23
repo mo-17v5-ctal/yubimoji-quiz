@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ゆびもじクイズ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sky-decor" aria-hidden="true">
+    <span class="cloud cloud-one">☁</span><span class="cloud cloud-two">☁</span>
+    <span class="sparkle sparkle-one">✦</span><span class="sparkle sparkle-two">✦</span>
+  </div>
+  <main class="app-shell">
+    <header>
+      <div class="brand"><span class="brand-mark">✋</span><span>ゆびもじクイズ</span></div>
+      <button class="settings-button" id="openSettings" aria-label="画像を設定する">⚙</button>
+    </header>
+
+    <section class="intro" id="intro">
+      <div class="intro-badge">🌷 きょうのチャレンジ</div>
+      <p class="eyebrow">ひらがな・指文字をたのしく覚えよう</p>
+      <h1>この指文字は<br><em>なんの文字？</em></h1>
+      <div class="mini-characters" aria-hidden="true"><span>あ</span><span>い</span><span>う</span><span>え</span><span>お</span></div>
+      <button class="primary-button" id="startButton">クイズをはじめる <span>→</span></button>
+      <p class="hint">「あ・い・う・え・お」から選ぶよ</p>
+    </section>
+
+    <section class="game hidden" id="game" aria-live="polite">
+      <div class="game-topline"><span id="progress">1 / 5 問目</span><span class="streak">🔥 <b id="streak">0</b> 連続正解</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="question-card">
+        <p>この指文字は？</p>
+        <div class="hand-image" id="handImage" role="img" aria-label="指文字の画像"></div>
+      </div>
+      <div class="choices" id="choices"></div>
+      <p class="message" id="message"></p>
+      <button class="next-button hidden" id="nextButton">つぎの問題へ →</button>
+    </section>
+
+    <section class="result hidden" id="result">
+      <div class="result-icon">🎉</div>
+      <p class="eyebrow">おつかれさま！</p>
+      <h2><span id="score">0</span> / 5 問 正解！</h2>
+      <p id="resultMessage"></p>
+      <button class="primary-button" id="retryButton">もう一度あそぶ <span>↻</span></button>
+      <button class="text-button" id="backButton">タイトルにもどる</button>
+    </section>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <button class="close" aria-label="閉じる">×</button>
+      <p class="eyebrow">素材をセット</p>
+      <h2>指文字の画像を選ぶ</h2>
+      <p class="settings-copy">「あ」〜「お」の画像を選ぶと、クイズに反映されます。画像を選ばない文字はカード表示になります。</p>
+      <div class="upload-grid" id="uploadGrid"></div>
+      <button class="primary-button save" value="default">保存して閉じる</button>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
