@@ -2,11 +2,11 @@ const letters = ['あ','い','う','え','お'];
 const state = {
   // アプリ内に保存した指文字画像（あ・い・う・え・お）。
   images: {
-    あ: '画像/a.jpeg',
-    い: '画像/i.jpeg',
-    う: '画像/u.jpeg',
-    え: '画像/e.jpeg',
-    お: '画像/o.jpeg'
+    あ: 'images/a.jpeg',
+    い: 'images/i.jpeg',
+    う: 'images/u.jpeg',
+    え: 'images/e.jpeg',
+    お: 'images/o.jpeg'
   },
   order: [], current: 0, score: 0, streak: 0, answered: false
 };
